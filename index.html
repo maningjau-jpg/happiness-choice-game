@@ -1,0 +1,663 @@
+Exit code: 0
+Wall time: 0.5 seconds
+Output:
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的幸福練習適合度小測驗</title>
+  <style>
+    :root {
+      --ink: #26332b;
+      --muted: #647266;
+      --line: #dbe5dc;
+      --paper: #fbfaf5;
+      --panel: #ffffff;
+      --soft: #f3f8ef;
+      --green: #4f8a67;
+      --green-dark: #2e6548;
+      --yellow: #f3c968;
+      --blue: #75a9c7;
+      --rose: #df8d7f;
+      --shadow: 0 18px 42px rgba(42, 57, 45, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(243, 201, 104, .34), transparent 25rem),
+        radial-gradient(circle at 90% 12%, rgba(117, 169, 199, .24), transparent 24rem),
+        linear-gradient(135deg, #f7f3e8 0%, #eef6ef 100%);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 42px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.75;
+      max-width: 780px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: var(--green-dark);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage, .side, .result, .intro {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+    }
+
+    .stage, .result, .intro { padding: 24px; }
+    .side { padding: 18px; }
+
+    .intro {
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      box-shadow: none;
+    }
+
+    .intro-card {
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      line-height: 1.7;
+    }
+
+    .intro-card strong {
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .94rem;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: #e6ece5;
+      overflow: hidden;
+      margin: 8px 0 22px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--green), var(--yellow));
+      transition: width .25s ease;
+    }
+
+    .activity-title {
+      display: flex;
+      gap: 12px;
+      align-items: start;
+      margin: 8px 0 10px;
+    }
+
+    .number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .activity-desc {
+      margin: 0 0 18px 54px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .ratings {
+      display: grid;
+      gap: 13px;
+      margin-top: 18px;
+    }
+
+    .rating {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+
+    .rating-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      align-items: baseline;
+    }
+
+    .rating label {
+      font-weight: 800;
+      line-height: 1.45;
+      font-size: 1.08rem;
+    }
+
+    .score-pill {
+      min-width: 58px;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #fff6dc;
+      color: #694f13;
+      font-weight: 900;
+    }
+
+    .range-wrap {
+      display: grid;
+      grid-template-columns: 82px 1fr 82px;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--green);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--green-dark);
+      border: 1px solid var(--line);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .48;
+    }
+
+    .side h2, .result h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+    }
+
+    .note {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f9fbf6;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .note strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .fit-preview {
+      display: grid;
+      gap: 10px;
+    }
+
+    .fit-row {
+      display: grid;
+      grid-template-columns: 1fr 46px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fit-row:last-child { border-bottom: 0; }
+
+    .fit-row span:first-child {
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .fit-row span:last-child {
+      text-align: right;
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .result.show { display: block; }
+    .app.hide, .intro.hide { display: none; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 16px;
+    }
+
+    .recommend {
+      border: 2px solid var(--green);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--soft);
+    }
+
+    .recommend h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+
+    .sentence {
+      padding: 16px;
+      border-radius: 8px;
+      background: #fff6dc;
+      border: 1px solid #eed38c;
+      line-height: 1.8;
+      margin-top: 14px;
+    }
+
+    .table {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .result-item {
+      border-left: 5px solid var(--blue);
+      background: #f7fbfc;
+      padding: 11px 12px;
+      border-radius: 6px;
+      line-height: 1.55;
+    }
+
+    .result-item strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 3px;
+    }
+
+    .result-item small {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .source {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 880px) {
+      .app, .intro, .result-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: start; }
+      .activity-desc { margin-left: 0; }
+      .range-wrap { grid-template-columns: 1fr; gap: 4px; }
+      .range-wrap span:last-child { text-align: right; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      main { width: 100%; padding: 0; }
+      header, .intro, .app, .actions { display: none !important; }
+      .result { display: block !important; border: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>我的幸福練習適合度小測驗</h1>
+        <p class="lead">不是考試，也沒有標準答案。請依照自己的感覺，快速評估每一種幸福練習適不適合現在的自己。</p>
+      </div>
+      <div class="badge">四年級版</div>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="intro-card">
+        <strong>改編來源</strong>
+        改編自 Ken Sheldon 的「快樂活動適合性測驗」（Person-Activity Fit Diagnostic），並參考 Sonja Lyubomirsky《這一生的幸福計畫》中「找到適合自己的快樂活動」之設計理念。
+      </div>
+      <div class="intro-card">
+        <strong>今天要學的事</strong>
+        追求幸福不只是選看起來最棒的活動，而是選擇和自己的興趣、價值觀、需求相合，而且自己願意練習、也比較做得到的行動。
+      </div>
+    </section>
+
+    <section class="app" id="app" aria-label="幸福練習適合度測驗">
+      <div class="stage">
+        <div class="meta">
+          <span id="stepText">第 1 題，共 8 題</span>
+          <span>滑一滑就好，不用寫理由</span>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+        <div class="activity-title">
+          <span class="number" id="activityNumber">1</span>
+          <h2 id="activityTitle"></h2>
+        </div>
+        <p class="activity-desc" id="activityDesc"></p>
+
+        <div class="ratings" id="ratings"></div>
+
+        <div class="actions">
+          <button class="secondary" type="button" id="backBtn">上一個活動</button>
+          <button type="button" id="nextBtn">下一個活動</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <h2>怎麼評分？</h2>
+        <div class="note">
+          <strong>1 分到 5 分</strong>
+          1 分表示「比較低」，5 分表示「比較高」。請照自己的真實感覺，不用寫理由，也不用選老師或同學覺得好的答案。
+        </div>
+        <div class="note">
+          <strong>這題目前的適合度</strong>
+          適合度會看三個加分項：自然、喜歡、重要；也會扣掉兩個可能讓你比較難持續的原因：壓力、環境不方便。
+        </div>
+        <div class="fit-preview" id="fitPreview"></div>
+      </aside>
+    </section>
+
+    <section class="result" id="result" aria-live="polite">
+      <h2>我的測驗結果</h2>
+      <div class="result-grid">
+        <div>
+          <div class="recommend">
+            <h3 id="resultTitle"></h3>
+            <p id="resultText"></p>
+          </div>
+          <div class="sentence" id="reflectionSentence"></div>
+          <div class="actions">
+            <button class="secondary" type="button" id="restartBtn">重新測一次</button>
+            <button type="button" id="printBtn">列印我的結果</button>
+          </div>
+          <p class="source">本測驗為國小四年級課程活動改編版，目的在協助學生覺察「適合自己的幸福練習」，不作為心理診斷或正式量表使用。</p>
+        </div>
+        <div>
+          <h2>適合度最高的幸福練習</h2>
+          <div class="table" id="resultList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const activities = [
+      {
+        title: "表達感謝",
+        desc: "寫下或說出一件想感謝的人事物，例如謝謝家人、同學、老師，或謝謝今天幫助過自己的人。",
+        suggestion: "你可以從每天一句謝謝開始，讓自己練習看見生活裡已經擁有的好。"
+      },
+      {
+        title: "培養樂觀想法",
+        desc: "遇到不順利時，試著想一想：這件事有沒有一點點可以學習、改變或重新開始的地方？",
+        suggestion: "你可以在遇到困難時問自己：這件事教會我什麼？我下一次可以怎麼做？"
+      },
+      {
+        title: "減少和別人比較",
+        desc: "當我很想和別人比成績、人氣或表現時，練習把注意力放回自己的努力和進步。",
+        suggestion: "你可以每天記錄一件自己比昨天更進步的地方。"
+      },
+      {
+        title: "做一件善意小事",
+        desc: "主動幫忙、關心、鼓勵別人，可以是幫同學撿東西、陪伴朋友，或對家人說一句溫暖的話。",
+        suggestion: "你可以選一位身邊的人，做一件不求回報的小小好事。"
+      },
+      {
+        title: "經營一段關係",
+        desc: "選一個想更靠近的人，花時間和精神修復、培養或好好珍惜這段關係。",
+        suggestion: "你可以主動找一個人聊天、合作，或向對方表達關心。"
+      },
+      {
+        title: "學習面對壓力",
+        desc: "當有壓力或難過時，練習深呼吸、寫下心情、找人說說，或把事情分成小步驟。",
+        suggestion: "你可以先選一個讓自己冷靜的方法，當壓力來時練習使用。"
+      },
+      {
+        title: "專心投入喜歡的事",
+        desc: "花一段時間做自己有興趣的事，例如閱讀、畫畫、運動、音樂、拼圖或研究一個主題。",
+        suggestion: "你可以安排 10 分鐘，專心做一件讓自己進入心流的小活動。"
+      },
+      {
+        title: "照顧身體與心情",
+        desc: "透過運動、伸展、休息、微笑、睡眠或大笑，讓身體和心情都有被照顧的感覺。",
+        suggestion: "你可以選一個身體做得到的小行動，讓自己今天更舒服一點。"
+      }
+    ];
+
+    const dimensions = [
+      { key: "natural", label: "自然", low: "不自然", high: "很自然" },
+      { key: "like", label: "喜歡", low: "不喜歡", high: "很喜歡" },
+      { key: "value", label: "重要", low: "不重要", high: "很重要" },
+      { key: "pressure", label: "壓力", low: "沒壓力", high: "壓力大" },
+      { key: "place", label: "環境", low: "不方便", high: "很方便" }
+    ];
+
+    const state = {
+      index: 0,
+      scores: activities.map(() => ({ natural: 3, like: 3, value: 3, pressure: 3, place: 3 }))
+    };
+
+    const stepText = document.getElementById("stepText");
+    const progressBar = document.getElementById("progressBar");
+    const activityNumber = document.getElementById("activityNumber");
+    const activityTitle = document.getElementById("activityTitle");
+    const activityDesc = document.getElementById("activityDesc");
+    const ratings = document.getElementById("ratings");
+    const fitPreview = document.getElementById("fitPreview");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const intro = document.getElementById("intro");
+    const app = document.getElementById("app");
+    const result = document.getElementById("result");
+
+    function fitScore(score) {
+      return ((score.natural + score.like + score.value) / 3 + score.place - score.pressure).toFixed(1);
+    }
+
+    function sortedResults() {
+      return activities
+        .map((activity, idx) => ({ ...activity, index: idx, score: Number(fitScore(state.scores[idx])) }))
+        .sort((a, b) => b.score - a.score);
+    }
+
+    function render() {
+      const activity = activities[state.index];
+      const score = state.scores[state.index];
+      stepText.textContent = `第 ${state.index + 1} 題，共 ${activities.length} 題`;
+      progressBar.style.width = `${state.index / activities.length * 100}%`;
+      activityNumber.textContent = state.index + 1;
+      activityTitle.textContent = activity.title;
+      activityDesc.textContent = activity.desc;
+      backBtn.disabled = state.index === 0;
+      nextBtn.textContent = state.index === activities.length - 1 ? "看我的結果" : "下一個活動";
+
+      ratings.innerHTML = "";
+      dimensions.forEach(dimension => {
+        const wrap = document.createElement("div");
+        wrap.className = "rating";
+        const id = `${dimension.key}-${state.index}`;
+        wrap.innerHTML = `
+          <div class="rating-head">
+            <label for="${id}">${dimension.label}</label>
+            <span class="score-pill">${score[dimension.key]} 分</span>
+          </div>
+          <div class="range-wrap">
+            <span>${dimension.low}</span>
+            <input id="${id}" type="range" min="1" max="5" value="${score[dimension.key]}" aria-label="${dimension.label}">
+            <span>${dimension.high}</span>
+          </div>
+        `;
+        wrap.querySelector("input").addEventListener("input", event => {
+          score[dimension.key] = Number(event.target.value);
+          renderPreview();
+          wrap.querySelector(".score-pill").textContent = `${event.target.value} 分`;
+        });
+        ratings.appendChild(wrap);
+      });
+
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const score = state.scores[state.index];
+      fitPreview.innerHTML = "";
+      [
+        ["自然", score.natural],
+        ["喜歡", score.like],
+        ["重要", score.value],
+        ["壓力", score.pressure],
+        ["環境", score.place],
+        ["目前適合度", fitScore(score)]
+      ].forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "fit-row";
+        row.innerHTML = `<span>${label}</span><span>${value}</span>`;
+        fitPreview.appendChild(row);
+      });
+    }
+
+    backBtn.addEventListener("click", () => {
+      if (state.index > 0) {
+        state.index -= 1;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (state.index < activities.length - 1) {
+        state.index += 1;
+        render();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      state.index = 0;
+      state.scores = activities.map(() => ({ natural: 3, like: 3, value: 3, pressure: 3, place: 3 }));
+      result.classList.remove("show");
+      intro.classList.remove("hide");
+      app.classList.remove("hide");
+      render();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    function showResult() {
+      const results = sortedResults();
+      const best = results[0];
+      intro.classList.add("hide");
+      app.classList.add("hide");
+      result.classList.add("show");
+      document.getElementById("resultTitle").textContent = `最適合我先試試看：${best.title}`;
+      document.getElementById("resultText").textContent = best.suggestion;
+      document.getElementById("reflectionSentence").textContent =
+        `我選擇「${best.title}」作為我的幸福練習，因為它和我的興趣、價值觀或現在的需要比較合，也比較像是我能在生活中做到的行動。`;
+
+      const list = document.getElementById("resultList");
+      list.innerHTML = "";
+      results.slice(0, 4).forEach((item, idx) => {
+        const score = state.scores[item.index];
+        const node = document.createElement("div");
+        node.className = "result-item";
+        node.innerHTML = `
+          <strong>${idx + 1}. ${item.title}：適合度 ${item.score}</strong>
+          <small>自然 ${score.natural}｜喜歡 ${score.like}｜重要 ${score.value}｜壓力 ${score.pressure}｜環境 ${score.place}</small>
+          <div>${item.suggestion}</div>
+        `;
+        list.appendChild(node);
+      });
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
